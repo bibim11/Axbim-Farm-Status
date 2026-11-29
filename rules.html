@@ -2,58 +2,156 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXBIM SHOP | กฎการจ้างฟาร์ม Roblox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a3cf0">
+<title>AXBIMSHOP | กฎการจ้างฟาร์ม Roblox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090806;--panel:#15110b;--panel2:#1d160c;--gold:#ffc400;
-  --gold2:#ff8a00;--text:#fff8e7;--muted:#d8cda9;--red:#ff3b30;
-  --green:#62d84e;--line:#8f5b00;
+  --bg:#faf5ff;--bg2:#f3e8ff;--card:#ffffff;--ink:#2d1a52;--muted:#7a6a96;
+  --primary:#7a3cf0;--primary2:#a06bff;--pink:#ff5fae;--pink2:#ffb3d9;
+  --line:#e4d3fb;--duck:#ffd75e;--green:#1f7a4d;--red:#d4143c;--text-accent:#c4122f;
+  --warnbg:#fff4fa;--soft:#f6eeff;--nav:rgba(255,255,255,.82);
+  --shadow:0 10px 30px rgba(122,60,240,.13);
+}
+:root[data-theme="dark"]{
+  --bg:#150d27;--bg2:#1e1236;--card:#231640;--ink:#f4ecff;--muted:#b9a6dc;
+  --primary:#9a68ff;--primary2:#b891ff;--pink:#ff7ec0;--pink2:#7b3f78;
+  --line:#3b2766;--green:#5fdc9a;--red:#ff8aa5;--text-accent:#ff9bb3;
+  --warnbg:#2c1442;--soft:#2a1b4d;--nav:rgba(35,22,64,.85);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;font-family:"Segoe UI","Noto Sans Thai",Tahoma,sans-serif;
-  color:var(--text);background:
-  radial-gradient(circle at 50% 0%,#3a2100 0,#120d07 38%,var(--bg) 75%);
-  min-height:100vh;
+  margin:0;font-family:"Mali","Noto Sans Thai",Tahoma,sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 6%,rgba(255,95,174,.18) 0,transparent 36%),
+    radial-gradient(circle at 92% 14%,rgba(122,60,240,.2) 0,transparent 40%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 60%);
+  background-attachment:fixed;
 }
-.wrap{width:min(980px,92%);margin:auto;padding:38px 0 55px}
-.hero{text-align:center;margin-bottom:28px}
-.logo{font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 12px #ffae00,3px 3px 0 #7b4300;font-size:clamp(32px,7vw,68px)}
-.badge{display:inline-block;margin-top:8px;padding:8px 18px;border:1px solid var(--gold2);border-radius:999px;background:#211506;color:var(--gold);font-weight:800}
+.wrap{width:min(940px,92%);margin:auto;padding:18px 0 50px}
+
+/* nav (เหมือนหน้าผลงาน) */
+.nav{
+  position:sticky;top:10px;z-index:10;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:8px 10px 8px 18px;background:var(--nav);backdrop-filter:blur(10px);
+  border:2px solid var(--line);border-radius:999px;box-shadow:var(--shadow)
+}
+.nav .brand{
+  font-family:"Mitr","Mali",sans-serif;font-weight:500;font-size:18px;
+  color:var(--text-accent);text-decoration:none;margin-right:auto
+}
+.nav a.link{
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;
+  padding:7px 13px;border-radius:999px
+}
+.nav a.link:hover{background:var(--soft);color:var(--text-accent)}
+.nav a.link.active{background:var(--soft);color:var(--text-accent)}
+.nav .tool{
+  border:2px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:999px;padding:5px 11px;font:inherit;font-weight:700;font-size:14px;cursor:pointer
+}
+.nav .cta{
+  text-decoration:none;color:#fff;font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--primary),var(--pink))
+}
+a:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* hero */
+.hero{text-align:center;margin:34px 0 22px}
+.deco{color:var(--pink);letter-spacing:6px;font-size:18px}
+.mascot{
+  width:132px;height:132px;margin:8px auto 4px;border-radius:50%;
+  border:4px solid #fff;box-shadow:0 0 0 4px var(--primary2),var(--shadow);
+  background:linear-gradient(135deg,var(--duck),#fff3b8);
+  display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden
+}
+.mascot img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{
+  font-family:"Mitr","Mali",sans-serif;font-weight:500;letter-spacing:2px;
+  font-size:clamp(34px,8vw,62px);line-height:1.15;color:#fff;
+  text-shadow:3px 3px 0 var(--primary),6px 6px 0 var(--pink)
+}
+.badge{
+  display:inline-block;margin-top:14px;padding:8px 20px;border-radius:999px;
+  background:var(--card);border:2px dashed var(--pink);color:var(--text-accent);font-weight:700
+}
+
+/* cards */
 .card{
-  background:linear-gradient(145deg,rgba(37,25,10,.97),rgba(13,10,7,.97));
-  border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;
-  box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 0 25px rgba(255,170,0,.04)
+  background:var(--card);border:2px solid var(--line);border-radius:26px;
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow)
 }
-h1{margin:0 0 8px;text-align:center;font-size:clamp(27px,5vw,46px);color:var(--gold);text-shadow:2px 2px 0 #5d3100}
-h2{margin:0 0 14px;color:var(--gold);font-size:24px}
+h1{margin:0 0 6px;text-align:center;font-family:"Mitr","Mali",sans-serif;font-weight:500;
+  font-size:clamp(26px,5vw,38px);color:var(--text-accent)}
+h2{margin:0 0 14px;font-family:"Mitr","Mali",sans-serif;font-weight:500;font-size:23px;
+  color:var(--text-accent)}
+h3{margin:18px 0 6px;font-family:"Mitr","Mali",sans-serif;font-weight:400;font-size:19px;color:var(--text-accent)}
 p,li{font-size:17px;line-height:1.75}
 ul{padding-left:26px;margin:8px 0}
-li::marker{color:var(--gold)}
-.warning{border-color:#a52a20;background:linear-gradient(145deg,#2a0d09,#140a07)}
-.warning h2{color:#ff6258}
-.highlight{color:var(--gold);font-weight:900}
-.green{color:var(--green);font-weight:900}
-.red{color:#ff665e;font-weight:900}
+li::marker{color:var(--pink)}
+.highlight{color:var(--text-accent);font-weight:800}
+.green{color:var(--green);font-weight:700}
+.red{color:var(--red);font-weight:700}
+
+.price-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.price-list li{background:var(--soft);border:2px solid var(--pink2);border-radius:18px;padding:8px 20px;margin:0}
+
+.warning{border-color:var(--pink);background:var(--warnbg)}
+.warning h2{color:var(--red)}
+
 .discord{
   display:block;text-align:center;text-decoration:none;color:#fff;
-  background:linear-gradient(135deg,#5865f2,#404cca);padding:15px 20px;
-  border-radius:12px;font-weight:900;font-size:18px;margin-top:14px
+  background:linear-gradient(135deg,#7c6cf5,#5865f2);padding:14px 20px;
+  border-radius:999px;font-weight:700;font-size:18px;margin-top:14px;
+  box-shadow:0 8px 18px rgba(88,101,242,.3)
 }
-.accept{
-  text-align:center;border-color:#6c4b00;background:linear-gradient(145deg,#241900,#100d07)
+.accept{text-align:center;border:3px dashed var(--pink);background:var(--soft)}
+.accept strong{display:block;color:var(--green);font-family:"Mitr","Mali",sans-serif;font-weight:500;font-size:22px;margin-bottom:8px}
+
+.socials{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.socials a{text-decoration:none;font-weight:700;font-size:15px;color:#fff;padding:8px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--primary),var(--pink))}
+.footer{text-align:center;color:var(--muted);margin-top:14px;font-size:14px}
+
+@media(max-width:640px){
+  .wrap{padding-top:12px}
+  .card{padding:18px;border-radius:22px}
+  p,li{font-size:16px}
+  .mascot{width:104px;height:104px;font-size:50px}
+  .nav{border-radius:26px;padding:8px 12px}
+  .nav a.link{padding:6px 10px;font-size:14px}
 }
-.accept strong{display:block;color:var(--green);font-size:22px;margin-bottom:8px}
-.footer{text-align:center;color:var(--muted);margin-top:30px;font-size:14px}
-@media(max-width:600px){.wrap{padding-top:24px}.card{padding:18px}p,li{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main class="wrap">
+
+  <nav class="nav" aria-label="เมนูหลัก">
+    <a class="brand" href="axbimre.html">AXBIMSHOP</a>
+    <a class="link" href="axbimre.html#services">บริการ</a>
+    <a class="link" href="axbimre.html#work">ผลงาน</a>
+    <a class="link" href="axbim-price.html">ราคา</a>
+    <a class="link active" href="rules.html" aria-current="page">กฎการจ้าง</a>
+    <button class="tool" id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">◐</button>
+    <a class="cta" href="https://discord.gg/GQkseaNNzA" target="_blank" rel="noopener">สั่งจ้าง</a>
+  </nav>
+
   <header class="hero">
-    <div class="logo">AXBIM SHOP</div>
-    <div class="badge">🐥 บริการฟาร์มเกม ROBLOX Map Steal an egg🥚</div>
+    <!-- ใส่รูปมาสคอตได้ที่ mascot.png (โฟลเดอร์เดียวกับไฟล์นี้) ถ้าไม่มีไฟล์จะแสดงเป็นรูปเป็ดแทน -->
+    <div class="deco" aria-hidden="true">✦♥✦</div>
+    <div class="mascot">
+      <img src="mascot.png" alt="มาสคอต AXBIMSHOP" onerror="this.replaceWith(document.createTextNode('🐥'))">
+    </div>
+    <div class="logo">AXBIMSHOP</div>
+    <div class="badge">🐥 บริการฟาร์มเกม ROBLOX Map Steal an egg 🥚</div>
   </header>
 
   <section class="card">
@@ -69,9 +167,10 @@ li::marker{color:var(--gold)}
 
     <h3>🟡 รูปแบบที่ 1 โลกหลัก</h3>
     <ul>
+      <li>♠️ เสกบอส / ตีบอส </li>
       <li>🍗 ตีไก่ </li>
       <li>💎 ขุดแร่ </li>
-      <li>🎏 ตกปลา (แลกบัพให้เลย) ต้องตกปลามาก่อน 20 ครั้ง </li>
+      <li>🎏 ตกปลา  *แค่ตอนหมึกมา* </li>
       <li>🥚 เก็บไข่ <span class="highlight">Secret / Eternal / Divine</span></li>
       <li>🦟 เก็บผีเสื้อ </li>
       <li>⭐ เก็บดาว </li>
@@ -82,32 +181,35 @@ li::marker{color:var(--gold)}
     </ul>
 
     <h3>💰 ราคา</h3>
-    <ul>
+    <ul class="price-list">
       <li>⏰ 12 ชั่วโมง : <span class="highlight">25฿</span></li>
       <li>⏰ 24 ชั่วโมง : <span class="highlight">50฿</span></li>
     </ul>
 
     <p class="red">⚠️ หากกระเป๋าเต็มจนไม่สามารถเก็บไข่หรือไอเทมต่อได้ ทางร้านไม่รับผิดชอบทุกกรณี</p>
-    
+
     <p class="highlight">📌 ลูกค้าต้องยอมรับรูปแบบการฟาร์มก่อนเริ่มงาน หลังจากเริ่มฟาร์มแล้วไม่สามารถเปลี่ยนรูปแบบการฟาร์มได้</p>
     <p><strong>🎮 ขอเข้าเล่นตอนจ้างฟาร์มได้ 1 รอบ ต่อ 1วัน แต่เวลาฟาร์มจะยังคงเดินตามปกติค่ะ</strong></p>
   </section>
 
   <section class="card warning">
     <h2>🚫 สำคัญมาก — กรณีได้รับไข่น้อยกว่าปกติ</h2>
+    <p>จำนวนไข่ที่ได้รับอาจแตกต่างกันในแต่ละเซิร์ฟเวอร์ เนื่องจากปัจจัยต่าง ๆ เช่น</p>
     <ul>
-    จำนวนไข่ที่ได้รับอาจแตกต่างกันในแต่ละเซิร์ฟเวอร์ เนื่องจากปัจจัยต่าง ๆ เช่น
-    <li>เซิร์ฟเวอร์มีอาการปิง/แลค</li>
-    <li>มีโปรอื่นภายในเซิร์ฟ</li>
-    <li> ปัจจัยอื่น ๆ จากระบบเกมที่อยู่นอกเหนือการควบคุมของทางร้าน</li>
-
-    ทางร้าน<span class="highlight">รับประกันเฉพาะระยะเวลาในการฟาร์ม และไม่รับประกันจำนวนไข่ที่ได้รับ </span> หากได้รับไข่น้อยจากปัจจัยดังกล่าว <span class="highlight">ทางร้านขอสงวนสิทธิ์ ไม่ชดเชยเวลาและไม่คืนเงิน </span> เนื่องจากไม่ใช่ความผิดพลาดจากการให้บริการของทางร้าน
-
-    <p style="margin-bottom:0">
-        กรุณารับทราบและยอมรับเงื่อนไขก่อนใช้บริการค่ะ
-        ขอบคุณสำหรับความเข้าใจค่ะ
-    </p>
+      <li>เซิร์ฟเวอร์มีอาการปิง/แลค</li>
+      <li>มีโปรอื่นภายในเซิร์ฟ</li>
+      <li>ปัจจัยอื่น ๆ จากระบบเกมที่อยู่นอกเหนือการควบคุมของทางร้าน</li>
     </ul>
+    <p>
+      ทางร้าน<span class="highlight">รับประกันเฉพาะระยะเวลาในการฟาร์ม และไม่รับประกันจำนวนไข่ที่ได้รับ</span>
+      หากได้รับไข่น้อยจากปัจจัยดังกล่าว
+      <span class="highlight">ทางร้านขอสงวนสิทธิ์ ไม่ชดเชยเวลาและไม่คืนเงิน</span>
+      เนื่องจากไม่ใช่ความผิดพลาดจากการให้บริการของทางร้าน
+    </p>
+    <p style="margin-bottom:0">
+      กรุณารับทราบและยอมรับเงื่อนไขก่อนใช้บริการค่ะ
+      ขอบคุณสำหรับความเข้าใจค่ะ
+    </p>
   </section>
 
   <section class="card">
@@ -115,8 +217,8 @@ li::marker{color:var(--gold)}
     <p>
       ลูกค้าสามารถเช็กสถานะฟาร์มและติดตามข่าวสารได้ผ่าน Discord ของร้าน
     </p>
-    <a class="discord" href="https://discord.gg/T9bWNamyz" target="_blank" rel="noopener">
-      💬 เข้าดิสคอร์ด AXBIM SHOP
+    <a class="discord" href="https://discord.gg/GQkseaNNzA" target="_blank" rel="noopener">
+      💬 เข้าดิสคอร์ด AXBIMSHOP
     </a>
   </section>
 
@@ -156,7 +258,7 @@ li::marker{color:var(--gold)}
 
   <section class="card">
     <h2>💰 การยกเลิกงาน</h2>
-    <p style="margin-bottom:0">
+    <p>
       เมื่อลูกค้าจ้างงานและชำระเงินแล้ว สามารถยกเลิกงานได้
       แต่ <span class="red">ไม่มีการคืนเงิน</span>
     </p>
@@ -174,9 +276,27 @@ li::marker{color:var(--gold)}
     </p>
   </section>
 
+  <div class="socials">
+    <a href="https://discord.gg/GQkseaNNzA" target="_blank" rel="noopener">Discord</a>
+    <a href="https://www.facebook.com/profile.php?id=61594143293966" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/wxchirxphxx_" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
   <footer class="footer">
-    AXBIM SHOP • ฟาร์มให้ครบเวลา • เช็กสถานะได้ 🦆💛
+    AXBIMSHOP • ฟาร์มให้ครบเวลา • เช็กสถานะได้ 🦆💛
   </footer>
 </main>
+<script>
+(function(){
+  var r=document.documentElement,k="axbim-theme";
+  try{var t=localStorage.getItem(k);if(t)r.setAttribute("data-theme",t);
+    else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)r.setAttribute("data-theme","dark");}catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var n=r.getAttribute("data-theme")==="dark"?"light":"dark";
+    r.setAttribute("data-theme",n);
+    try{localStorage.setItem(k,n)}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
