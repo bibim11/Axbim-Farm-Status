@@ -166,6 +166,21 @@ a.chip{text-decoration:none;display:inline-block}#lg{font-size:12px;font-weight:
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.ba .ln{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
 .ba .tg2{position:absolute;top:8px;padding:2px 12px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1.7;pointer-events:none}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid var(--pink2);padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px var(--glow);z-index:90;font-size:14px;max-width:92vw;text-align:center}
+
+.pp-ov{position:fixed;inset:0;background:rgba(20,8,45,.62);display:grid;place-items:center;z-index:80;padding:16px;animation:ppf .2s ease}
+.pp{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--pink2);border-radius:26px;padding:20px;width:max-content;max-width:min(92vw,560px);max-height:88vh;overflow:auto;display:grid;gap:12px;box-shadow:0 24px 70px var(--glow);animation:ppi .25s ease}
+.pp-img{display:block;margin:0 auto;max-width:min(86vw,520px);max-height:62vh;width:auto;height:auto;border-radius:16px}
+.pp h3{margin:0;padding-right:34px;font-family:"Mali",sans-serif;font-size:22px;color:var(--pink)}
+.pp-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.pp-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:20px;line-height:1;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio))}
+.pp-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pp-acts button{font:inherit;font-weight:600;cursor:pointer;padding:9px 18px;border-radius:999px}
+.pp-hide{border:1.5px solid var(--line);background:transparent;color:var(--mute)}
+.pp-ok{border:0;color:#fff;background:linear-gradient(135deg,var(--pink),var(--vio))}
+.pl{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px;border:1.5px solid var(--line);border-radius:14px}
+.pl img,.pl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg2);display:grid;place-items:center}
+.pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+@keyframes ppf{from{opacity:0}to{opacity:1}}@keyframes ppi{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -454,7 +469,7 @@ function enterAdmin(){
  var bt=document.createElement("button");bt.textContent="+ เพิ่มผลงาน";bt.onclick=openForm;
  var sm=document.createElement("small");sm.textContent="โหมดแอดมิน: บันทึกแล้วขึ้นเว็บทันที ไม่ต้องอัปโหลดไฟล์ใหม่";
  bar.appendChild(bt);bar.appendChild(sm);var f=document.querySelector("#work .filters");f.parentNode.insertBefore(bar,f);
- addMapBar();
+ addMapBar();addPopupBar();
  var fx=document.createElement("div");fx.className="dlbar";fx.setAttribute("data-admin","");
  var tx=document.createElement("span");tx.textContent="ล็อกอินเป็นแอดมินอยู่";
  var lo=document.createElement("button");lo.textContent="ออกจากระบบ";
@@ -589,7 +604,83 @@ function buildMarquee(){var g=allGames(),el=document.getElementById("mq");if(!el
  var rv=document.querySelectorAll("section h2,.stat,.bento .b,.step,.contact");
  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});rv.forEach(function(el){el.classList.add("reveal");io.observe(el);});}
 })();
+
+/* ===== ป๊อปอัปประกาศกลางจอ ===== */
+var POP=[];
+function ppUrl(p){return p?SB_URL+"/storage/v1/object/public/work-covers/"+encodeURI(p):"";}
+function ppHidden(id){try{var t=+localStorage.getItem("axb-pp-"+id);return !!t&&Date.now()<t;}catch(e){return false;}}
+function ppHide(id){try{localStorage.setItem("axb-pp-"+id,String(Date.now()+5*60*60*1000));}catch(e){}}
+async function loadPopups(){POP=[];if(!sb)return;try{var r=await sb.from("portfolio_popups").select("*").eq("is_active",true).order("created_at",{ascending:false});if(!r.error&&r.data)POP=r.data;}catch(e){}}
+function openPopup(p,done){
+ var ov=document.createElement("div");ov.className="pp-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ var c=document.createElement("div");c.className="pp";ov.appendChild(c);
+ function close(hide){if(hide)ppHide(p.id);ov.remove();document.removeEventListener("keydown",esc);if(done)done();}
+ function esc(e){if(e.key==="Escape")close(false);}
+ var x=document.createElement("button");x.className="pp-x";x.textContent="×";x.setAttribute("aria-label","ปิด");x.onclick=function(){close(false);};c.appendChild(x);
+ var u=ppUrl(p.image_path);
+ if(u&&okImg(u)){var im=document.createElement("img");im.className="pp-img";im.src=u;im.alt=p.title||"ประกาศจากร้าน";c.appendChild(im);}
+ if(p.title){var h=document.createElement("h3");h.textContent=p.title;c.appendChild(h);}
+ if(p.body){var b=document.createElement("div");b.className="pp-body";b.textContent=p.body;c.appendChild(b);}
+ var a=document.createElement("div");a.className="pp-acts";
+ var hb=document.createElement("button");hb.className="pp-hide";hb.textContent="ซ่อน 5 ชั่วโมง";hb.onclick=function(){close(true);};
+ var ok=document.createElement("button");ok.className="pp-ok";ok.textContent="ปิด";ok.onclick=function(){close(false);};
+ a.appendChild(hb);a.appendChild(ok);c.appendChild(a);
+ ov.addEventListener("click",function(e){if(e.target===ov)close(false);});
+ document.addEventListener("keydown",esc);document.body.appendChild(ov);ok.focus();
+}
+function showPopups(){var q=POP.filter(function(p){return !ppHidden(p.id);});(function next(){var p=q.shift();if(p)openPopup(p,next);})();}
+async function ppUsed(path){if(!path)return true;var a=await sb.from("portfolio_works").select("id",{count:"exact",head:true}).eq("cover_path",path);var b=await sb.from("portfolio_maps").select("id",{count:"exact",head:true}).eq("image_path",path);var c=await sb.from("portfolio_popups").select("id",{count:"exact",head:true}).eq("image_path",path);return (a.count||0)+(b.count||0)+(c.count||0)>0;}
+function openPopupForm(){
+ var ov=document.createElement("div");ov.className="ov";ov.setAttribute("data-admin","");
+ var d=document.createElement("div");d.className="dlg";ov.appendChild(d);
+ var h=document.createElement("h3");h.textContent="เพิ่มป๊อปอัปประกาศ";d.appendChild(h);
+ var ti=document.createElement("input");ti.placeholder="หัวข้อ (ไม่ใส่ก็ได้)";
+ var bo=document.createElement("textarea");bo.rows=4;bo.placeholder="ข้อความประกาศ (ไม่ใส่ก็ได้ถ้ามีรูป)";
+ var fi=document.createElement("input");fi.type="file";fi.accept="image/*";
+ var pv=document.createElement("img");pv.className="prev";pv.style.display="none";pv.alt="ตัวอย่างรูป";
+ fi.onchange=function(){if(fi.files[0]){pv.src=URL.createObjectURL(fi.files[0]);pv.style.display="block";}};
+ d.appendChild(field("หัวข้อ",ti));d.appendChild(field("ข้อความ",bo));d.appendChild(field("รูปประกาศ (ไม่ใส่ก็ได้)",fi));d.appendChild(pv);
+ var msg=document.createElement("div");msg.className="msg";d.appendChild(msg);
+ var acts=document.createElement("div");acts.className="acts";
+ var no=document.createElement("button");no.className="no";no.textContent="ยกเลิก";no.onclick=function(){ov.remove();};
+ var go=document.createElement("button");go.className="go";go.textContent="ขึ้นป๊อปอัป";
+ go.onclick=async function(){
+  if(!ti.value.trim()&&!bo.value.trim()&&!fi.files[0]){msg.textContent="ใส่ข้อความหรือรูปอย่างน้อย 1 อย่างก่อนนะ";return;}
+  go.disabled=true;msg.textContent="กำลังบันทึก...";
+  try{var ip=null;if(fi.files[0]){ip=await uploadFile("work-covers","popups",await shrink(fi.files[0]),await hashFile(fi.files[0]));}
+   var r=await sb.from("portfolio_popups").insert({title:ti.value.trim()||null,body:bo.value.trim()||null,image_path:ip,is_active:true});if(r.error)throw r.error;
+   ov.remove();await loadPopups();toast("เพิ่มป๊อปอัปแล้ว ผู้เข้าเว็บจะเห็นทันที");}
+  catch(e){go.disabled=false;msg.textContent="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";}};
+ acts.appendChild(no);acts.appendChild(go);d.appendChild(acts);document.body.appendChild(ov);
+}
+async function openPopupList(){
+ var ov=document.createElement("div");ov.className="ov";ov.setAttribute("data-admin","");
+ var d=document.createElement("div");d.className="dlg";ov.appendChild(d);
+ var h=document.createElement("h3");h.textContent="ป๊อปอัปที่แสดงอยู่";d.appendChild(h);
+ var box=document.createElement("div");box.style.display="grid";box.style.gap="8px";d.appendChild(box);
+ function draw(){box.innerHTML="";if(!POP.length){var e=document.createElement("small");e.textContent="ยังไม่มีป๊อปอัป";box.appendChild(e);return;}
+  POP.forEach(function(p){var row=document.createElement("div");row.className="pl";
+   var u=ppUrl(p.image_path);var t;if(u&&okImg(u)){t=document.createElement("img");t.src=u;t.alt="";}else{t=document.createElement("div");t.className="ph";t.textContent="Aa";}
+   var sp=document.createElement("span");sp.textContent=p.title||p.body||"(รูปภาพ)";
+   var del=document.createElement("button");del.className="del";del.textContent="ลบ";
+   del.onclick=async function(){if(!confirm("ลบป๊อปอัปนี้ใช่ไหม"))return;del.disabled=true;
+    try{var r=await sb.from("portfolio_popups").delete().eq("id",p.id);if(r.error)throw r.error;
+     if(p.image_path&&!(await ppUsed(p.image_path)))await sb.storage.from("work-covers").remove([p.image_path]);
+     POP=POP.filter(function(x){return x.id!==p.id;});draw();}catch(e){del.disabled=false;toast("ลบไม่สำเร็จ ลองใหม่");}};
+   row.appendChild(t);row.appendChild(sp);row.appendChild(del);box.appendChild(row);});}
+ draw();
+ var acts=document.createElement("div");acts.className="acts";
+ var no=document.createElement("button");no.className="no";no.textContent="ปิด";no.onclick=function(){ov.remove();};
+ acts.appendChild(no);d.appendChild(acts);document.body.appendChild(ov);
+}
+function addPopupBar(){var bar=document.createElement("div");bar.className="adminbar";bar.setAttribute("data-admin","");
+ var b1=document.createElement("button");b1.textContent="+ เพิ่มป๊อปอัป";b1.onclick=openPopupForm;
+ var b2=document.createElement("button");b2.textContent="จัดการ / ลบป๊อปอัป";b2.onclick=openPopupList;
+ var sm=document.createElement("small");sm.textContent="ป๊อปอัปกลางจอ: ผู้เข้าเว็บกด “ซ่อน 5 ชั่วโมง” ได้";
+ bar.appendChild(b1);bar.appendChild(b2);bar.appendChild(sm);var m=document.getElementById("maps");m.parentNode.insertBefore(bar,m);}
+
 filters();render();renderMaps();load().then(initAdmin);
+loadPopups().then(showPopups);
 </script>
 
 
