@@ -308,7 +308,7 @@ function render(){updateTotalJobs();var g=document.getElementById("grid");g.inne
    w.proofs.forEach(function(pr){if(!pr||!okImg(pr.img))return;var wrap=document.createElement("div");var im=document.createElement("img");im.className="proof-thumb";im.src=pr.img;im.alt=pr.label||"หลักฐาน";im.onclick=function(){openLightbox(pr.img);};var lab=document.createElement("span");lab.className="proof-label";lab.textContent=pr.label||"หลักฐาน";wrap.appendChild(im);wrap.appendChild(lab);gal.appendChild(wrap);});
    if(gal.children.length)b.appendChild(gal);
   }
-  if(EV[w.id]){var e0=EV[w.id],bo=e0.before&&e0.after,lbl=bo?(e0.slip?"↔ ก่อน/หลัง และสลิป":"↔ เทียบก่อน/หลัง"):(e0.slip?"🧾 ดูสลิป":"");if(lbl){var ba=document.createElement("button");ba.className="chip";ba.textContent=lbl;ba.style.justifySelf="start";ba.onclick=function(){openBA(w);};b.appendChild(ba);}}
+  if(EV[w.id]){var e0=EV[w.id],bo=e0.before&&e0.after,lbl=bo?(e0.slip?"↔ ก่อน/หลัง และสลิป":"↔ เทียบก่อน/หลัง"):((e0.before||e0.after)?("📷 ดูภาพ"+(e0.before?"ก่อนฟาร์ม":"หลังฟาร์ม")+(e0.slip?" และสลิป":"")):(e0.slip?"🧾 ดูสลิป":""));if(lbl){var ba=document.createElement("button");ba.className="chip";ba.textContent=lbl;ba.style.justifySelf="start";ba.onclick=function(){openBA(w);};b.appendChild(ba);}}
   if(ADMIN){var d=document.createElement("button");d.className="del";d.textContent="ลบผลงานนี้";d.onclick=function(){if(confirm("ลบ “"+w.title+"” ใช่ไหม")){delWork(w);}};b.appendChild(d);var ev=document.createElement("button");ev.className="del";ev.textContent="ดูหลักฐาน";ev.onclick=function(){viewEvidence(w);};b.appendChild(ev);var vc=document.createElement("small");vc.textContent="👁 "+(VIEWS[w.id]||0)+" ครั้ง";vc.style.color="var(--mute)";b.appendChild(vc);}
   c.appendChild(s);c.appendChild(b);g.appendChild(c);});}
 
@@ -497,7 +497,7 @@ async function openBA(w){
  var e=EV[w.id];if(!e)return;var st=sb.storage.from("work-evidence");
  async function su(p){if(!p)return null;var r=await st.createSignedUrl(p,600);return r.data?r.data.signedUrl:null;}
  var ua=await su(e.before),ub=await su(e.after),us=await su(e.slip),both=ua&&ub;
- if(!both&&!us){alert("โหลดรูปไม่สำเร็จ");return;}
+ if(!ua&&!ub&&!us){alert("โหลดรูปไม่สำเร็จ");return;}
  var ov=document.createElement("div");ov.className="ov";var d=document.createElement("div");d.className="dlg wide";ov.appendChild(d);
  var h=document.createElement("h3");h.textContent="หลักฐานงาน: "+w.title;d.appendChild(h);
  if(both){
@@ -508,6 +508,7 @@ async function openBA(w){
   var set=function(){ia.style.clipPath="inset(0 "+(100-rg.value)+"% 0 0)";ln.style.left="calc("+rg.value+"% - 1px)";};
   rg.oninput=set;set();[ib,ia,ln,tg2("ก่อน","left"),tg2("หลัง","right"),rg].forEach(function(x){bx.appendChild(x);});d.appendChild(bx);
  }
+ if(!both){[[ua,"ภาพก่อนฟาร์ม"],[ub,"ภาพหลังฟาร์ม"]].forEach(function(x){if(!x[0])return;var hh=document.createElement("h3");hh.textContent=x[1];hh.style.fontSize="16px";d.appendChild(hh);var im1=document.createElement("img");im1.src=x[0];im1.alt=x[1];im1.className="prev";im1.style.cssText="cursor:zoom-in;max-height:320px;object-fit:contain";im1.onclick=function(){openLB(x[0]);};d.appendChild(im1);});}
  if(us){var sh=document.createElement("h3");sh.textContent="สลิปการชำระเงิน";sh.style.fontSize="16px";d.appendChild(sh);
   var si=document.createElement("img");si.src=us;si.alt="สลิปการชำระเงิน";si.className="prev";si.style.cssText="cursor:zoom-in;max-height:320px;object-fit:contain";si.onclick=function(){openLB(us);};d.appendChild(si);}
  var no=document.createElement("button");no.className="no";no.textContent="ปิด";no.onclick=function(){ov.remove();};d.appendChild(no);
