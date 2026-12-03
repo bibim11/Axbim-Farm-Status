@@ -647,10 +647,10 @@ function openPopupForm(){
  go.onclick=async function(){
   if(!ti.value.trim()&&!bo.value.trim()&&!fi.files[0]){msg.textContent="ใส่ข้อความหรือรูปอย่างน้อย 1 อย่างก่อนนะ";return;}
   go.disabled=true;msg.textContent="กำลังบันทึก...";
-  try{var ip=null;if(fi.files[0]){ip=await uploadFile("work-covers","popups",await shrink(fi.files[0]),await hashFile(fi.files[0]));}
-   var r=await sb.from("portfolio_popups").insert({title:ti.value.trim()||null,body:bo.value.trim()||null,image_path:ip,is_active:true});if(r.error)throw r.error;
+  var step="อัปโหลดรูป";try{var ip=null;if(fi.files[0]){ip=await uploadFile("work-covers","popups",await shrink(fi.files[0]),await hashFile(fi.files[0]));}
+   step="บันทึกลงตาราง";var r=await sb.from("portfolio_popups").insert({title:ti.value.trim()||null,body:bo.value.trim()||null,image_path:ip,is_active:true});if(r.error)throw r.error;
    ov.remove();await loadPopups();toast("เพิ่มป๊อปอัปแล้ว ผู้เข้าเว็บจะเห็นทันที");}
-  catch(e){go.disabled=false;msg.textContent="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";}};
+  catch(e){go.disabled=false;msg.textContent="บันทึกไม่สำเร็จ ("+(step)+"): "+((e&&e.message)||e);}};
  acts.appendChild(no);acts.appendChild(go);d.appendChild(acts);document.body.appendChild(ov);
 }
 async function openPopupList(){
